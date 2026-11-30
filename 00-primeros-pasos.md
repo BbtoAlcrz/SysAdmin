@@ -11,10 +11,8 @@ Como sus especificaciones no están pensadas para una virtualización, en mi ele
 -   **QEMU:** proporciona el hardware virtualizado que verá el sistema operativo invitado
 Con todo ésto podremos crear la máquina virtual y posteriormente administrarla mediante SSH.
 
-
 ## Comprobaciones antes de la instalación
 Antes de empezar a instalar cosas, comprobaré que mi procesador permita utilizar KVM.
-
 Abrimos la terminal y ejecutaremos lo siguiente:
 
 |comando|salida esperada|
@@ -42,9 +40,10 @@ Luego nos agregamos como usuario al grupo:
 sudo usermod -aG libvirt,kvm tu-usuario
 ```
 
+> [!important]
 > Aquí debemos reiniciar la sesión actual para aplicar los cambios.
 --- 
-**Verificación final**
+**Verificación final** <br>
 Para comprobar que el entorno está correctamente configurado, ejecutamos:
 ```bash
 sudo virt-host-validate qemu
