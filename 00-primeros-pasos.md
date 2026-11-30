@@ -6,9 +6,11 @@ Como yo utilizo Arch Linux, puedo aprovechar el ecosistema de virtualización qu
 - CPU: Intel Celeron N4500.
 - RAM: 4GB DDR4.
 - SSD: NVMe 250GB.
+
 Como sus especificaciones no están pensadas para una virtualización, en mi elección de una VM tuve en cuenta algo funcional y optimizado para mi caso: **KVM + QEMU**.
 -   **KVM:** proporciona la virtualización por hardware utilizando capacidades del procesador
 -   **QEMU:** proporciona el hardware virtualizado que verá el sistema operativo invitado
+
 Con todo ésto podremos crear la máquina virtual y posteriormente administrarla mediante SSH.
 
 ## Comprobaciones antes de la instalación
@@ -18,8 +20,8 @@ Abrimos la terminal y ejecutaremos lo siguiente:
 |comando|salida esperada|
 |---|---|
 | `lscpu` | información completa de mi procesador, y que me indique la virtualización en **VT-x** |
-| `grep -Eoc '(vmx|svm)' /proc/cpuinfo` | Un resultado mayor a 0 que detecte apariciones de flags de virtualización Intel |
-| `lsmod | grep kvm` |Una salida con kvm_intel y kvm que nos indica que los módulos de KVM están cargados en el Kernel|
+| <code>grep -Eoc '(vmx&#124;svm)' /proc/cpuinfo</code> | Un resultado mayor a 0 que detecte apariciones de flags de virtualización Intel |
+| <code>lsmod &#124; grep kvm</code> |Una salida con kvm_intel y kvm que nos indica que los módulos de KVM están cargados en el Kernel|
 
 Con todo ésto estamos listos para instalar y preparar todo.
 
