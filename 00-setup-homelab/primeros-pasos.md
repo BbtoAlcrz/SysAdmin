@@ -52,3 +52,21 @@ sudo virt-host-validate qemu
 virsh list --all
 groups
 ```
+Deberíamos tener correctamente configurados los grupos y pertenecer a `libvirt`, `kvm` y `wheel`.
+
+## Crear la primera VM
+En mi laboratorio de prubas voy a descargar [Alma Linux OS 10](https://almalinux.org/get-almalinux/) y [Ubuntu Server 26 LTS](https://ubuntu.com/download/server).
+
+Ejecutamos:
+```bash
+virt-manager
+```
+
+Abrirá una herramienta de interfaz gráfica para administrar maquinas virtuales mediante libvirt:
+1. Nos aparecerá una conexión **QEMU/KVM**, la seleccionamos
+2. Clic en el simbolo "**+**" de Crear una nueva máquina virtual y abrirá una ventana
+3. Dejamos seleccionada la opción de "Medio de instalación local (imagen ISO o CDROM)"
+4. Buscá el archivo ISO que descargaste antes
+5. lo configuro con 1024MiB de memoria,1 CPU, 16GiB de almacenamiento virtual y la red en Virtual network: default (NAT)
+
+En éste punto se abrirá y ejecutará GRUB junto a las opciones de instalación de AlmaLinux en la VM y podremos pasar a configurar todo.
